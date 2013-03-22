@@ -72,5 +72,14 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 50 0X LL HH | SUBI RX, HHLL | Set `RX` to `RX`-`HHLL`. | `C``Z``O``N`
 51 YX 00 00 | SUB RX, RY | Set `RX` to `RX`-`RY`. | `C``Z``O``N`
 52 YX 0Z 00 | SUB RX, RY, RZ | Set `RZ` to `RX`-`RY`. | `C``Z``O``N`
-53 0X LL HH | CMPI RX, HHLL | Compute `RX`-`HHLL`, result discarded. | `C``Z``O``N`
-54 YX 00 00 | CMP RX, RY | Compute `RX`-`RY`, result discarded. | `C``Z``O``N`
+53 0X LL HH | CMPI RX, HHLL | Compute `RX`-`HHLL`, discard result. | `C``Z``O``N`
+54 YX 00 00 | CMP RX, RY | Compute `RX`-`RY`, discard result. | `C``Z``O``N`
+
+## 5x - Bitwise AND (&)
+Opcode (Hex) | Mnemonic | Usage | Flags affected
+--- | --- | --- | --- 
+60 0X LL HH | ANDI RX, HHLL | Set `RX` to `RX`&`HHLL`. | `Z``N`
+61 YX 00 00 | AND RX, RY | Set `RX` to `RX`&`RY`. | `Z``N`
+62 YX 0Z 00 | AND RX, RY, RZ | Set `RZ` to `RX`&`RY`. | `Z``N`
+63 0X LL HH | TSTI RX, HHLL | Compute `RX`&`HHLL`, discard result. | `Z``N`
+64 YX 00 00 | TST RX, RY | Compute `RX`&`RY`, discard result. | `Z``N`
