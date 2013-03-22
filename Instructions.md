@@ -40,4 +40,14 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 15 00 00 00 | `RET` | Decrease `SP` by 2, set `PC` to `[SP]`. |
 16 0X 00 00 | `JMP RX` | Set `PC` to `RX`. |
 17 0x LL HH | `Cx HHLL` | If `x`, then performs a _CALL_. |
-18 0X 00 00 | `CALL RX` | Store PC to [SP], increase SP by 2, set `PC` to `RX`. |
+18 0X 00 00 | `CALL RX` | Store `PC` to `[SP]`, increase `SP` by 2, set `PC` to `RX`. |
+
+## 2x - Loads
+Loads from memory are always 16-bit.   
+Opcode (Hex) | Mnemonic | Usage | Flags affected
+--- | --- | --- | ---  
+20 0X LL HH | LDI RX, HHLL | Set `RX` to `HHLL`. | 
+21 00 LL HH | LDI SP, HHLL | Set `SP` to `HHLL`. |
+22 0X LL HH | LDM RX, HHLL | Set `RX` to `[HHLL]`. |
+23 YX 00 00 | LDM RX, RY | Set `RX` to `[RY]`. |
+24 YX 00 00 | MOV RX, RY | Set `RX` to `RY`. |
