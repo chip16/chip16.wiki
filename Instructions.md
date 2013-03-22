@@ -43,7 +43,8 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 18 0X 00 00 | `CALL RX` | Store `PC` to `[SP]`, increase `SP` by 2, set `PC` to `RX`. |
 
 ## 2x - Loads
-Loads from memory are always 16-bit.   
+Loads from memory are always 16-bit.
+
 Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | ---  
 20 0X LL HH | LDI RX, HHLL | Set `RX` to `HHLL`. | 
