@@ -40,4 +40,4 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 15 00 00 00 | `RET` | Decrease `SP` by 2, set `PC` to `[SP]`. |
 16 0X 00 00 | `JMP RX` | Set `PC` to `RX`. |
 17 0x LL HH | `Cx HHLL` | If `x`, then performs a _CALL_. |
-18 0X 00 00 | CALL RX | Store PC to [SP], increase SP by 2, set `PC` to `RX`. |
+18 0X 00 00 | `CALL RX` | Store PC to [SP], increase SP by 2, set `PC` to `RX`. |
