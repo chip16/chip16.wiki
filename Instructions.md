@@ -72,3 +72,5 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 50 0X LL HH | SUBI RX, HHLL | Set `RX` to `RX`-`HHLL`. | `C``Z``O``N`
 51 YX 00 00 | SUB RX, RY | Set `RX` to `RX`-`RY`. | `C``Z``O``N`
 52 YX 0Z 00 | SUB RX, RY, RZ | Set `RZ` to `RX`-`RY`. | `C``Z``O``N`
+53 0X LL HH | CMPI RX, HHLL | Compute `RX`-`HHLL`, result discarded. | `C``Z``O``N`
+54 YX 00 00 | CMP RX, RY | Compute `RX`-`RY`, result discarded. | `C``Z``O``N`
