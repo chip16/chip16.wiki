@@ -58,3 +58,10 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | ---   
 30 0X LL HH | STM RX, HHLL | Set `[HHLL]` to `RX`. | 
 31 YX 00 00 | STM RX, RY | Set `[RY]` to `RX`. | 
+
+## 4x - Addition
+Opcode (Hex) | Mnemonic | Usage | Flags affected
+--- | --- | --- | ---   
+40 0X LL HH | ADDI RX, HHLL | Set `RX` to `RX`+`HHLL`. | `C``Z``O``N`
+41 YX 00 00 | ADD RX, RY | Set `RX` to `RX`+`RY`. | `C``Z``O``N`
+42 YX 0Z 00 | ADD RX, RY, RZ | Set `RZ` to `RX`+`RY`. | `C``Z``O``N`
