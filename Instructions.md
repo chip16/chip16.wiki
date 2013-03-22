@@ -75,7 +75,7 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 53 0X LL HH | CMPI RX, HHLL | Compute `RX`-`HHLL`, discard result. | `C``Z``O``N`
 54 YX 00 00 | CMP RX, RY | Compute `RX`-`RY`, discard result. | `C``Z``O``N`
 
-## 5x - Bitwise AND (&)
+## 6x - Bitwise AND (&)
 Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | --- 
 60 0X LL HH | ANDI RX, HHLL | Set `RX` to `RX`&`HHLL`. | `Z``N`
