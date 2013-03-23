@@ -90,3 +90,10 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 70 0X LL HH | ORI RX, HHLL | Set `RX` to `RX`&#124;`HHLL`. | `Z``N`
 71 YX 00 00 | OR RX, RY | Set `RX` to `RX`&#124;`RY`. | `Z``N`
 72 YX 0Z 00 | ORI RX, RY, RZ | Set `RZ` to `RX`&#124;`RY`. | `Z``N`
+
+## 8x - Bitwise XOR (^)
+Opcode (Hex) | Mnemonic | Usage | Flags affected
+--- | --- | --- | ---
+80 0X LL HH | XORI RX, HHLL | Set `RX` to `RX`^`HHLL`. | `Z``N`
+81 YX 00 00 | XORI RX, RY | Set `RX` to `RX`^`RY`. | `Z``N`
+82 YX 0Z 00 | XORI RX, RY, RZ | Set `RZ` to `RX`^`RY`. | `Z``N`
