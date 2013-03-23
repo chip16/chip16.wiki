@@ -1,1 +1,1 @@
-Welcome to the chip16 wiki!
+[Instructions list](https://github.com/tykel/chip16/wiki/Instructions)
