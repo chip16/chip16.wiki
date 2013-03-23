@@ -34,12 +34,12 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | ---  
 10 00 LL HH | JMP HHLL | Set `PC` to `HHLL`. |
-12 0x LL HH | Jx  HHLL | If `x`, perform a _JMP_. |
+12 0x LL HH | Jx  HHLL | If `x`, then perform a _JMP_. |
 13 YX LL HH | JME RX, RY, HHLL | Set `PC` to `HHLL` if `RX == RY`. |
 14 00 LL HH | CALL HHLL | Store `PC` to `[SP]`, increase `SP` by 2, set `PC` to `HHLL`. |
 15 00 00 00 | RET | Decrease `SP` by 2, set `PC` to `[SP]`. |
 16 0X 00 00 | JMP RX | Set `PC` to `RX`. |
-17 0x LL HH | Cx HHLL | If `x`, then performs a _CALL_. |
+17 0x LL HH | Cx HHLL | If `x`, then perform a _CALL_. |
 18 0X 00 00 | CALL RX | Store `PC` to `[SP]`, increase `SP` by 2, set `PC` to `RX`. |
 
 ## 2x - Loads
