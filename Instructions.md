@@ -97,3 +97,10 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 80 0X LL HH | XORI RX, HHLL | Set `RX` to `RX`^`HHLL`. | `Z``N`
 81 YX 00 00 | XORI RX, RY | Set `RX` to `RX`^`RY`. | `Z``N`
 82 YX 0Z 00 | XORI RX, RY, RZ | Set `RZ` to `RX`^`RY`. | `Z``N`
+
+## 9x - Multiplication
+Opcode (Hex) | Mnemonic | Usage | Flags affected
+--- | --- | --- | ---
+90 0X LL HH | MULI RX, HHLL | Set `RX` to `RX`*`HHLL` | `C``Z``N`
+91 YX 00 00 | MULI RX, RY | Set `RX` to `RX`*`RY` | `C``Z``N`
+92 YX 0Z 00 | MULI RX, RY, RZ | Set `RZ` to `RX`*`RY` | `C``Z``N`
