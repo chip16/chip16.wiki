@@ -83,3 +83,10 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 62 YX 0Z 00 | AND RX, RY, RZ | Set `RZ` to `RX`&`RY`. | `Z``N`
 63 0X LL HH | TSTI RX, HHLL | Compute `RX`&`HHLL`, discard result. | `Z``N`
 64 YX 00 00 | TST RX, RY | Compute `RX`&`RY`, discard result. | `Z``N`
+
+## 7x - Bitwise OR (|)
+Opcode (Hex) | Mnemonic | Usage | Flags affected
+--- | --- | --- | ---
+70 0X LL HH | ORI RX, HHLL | Set `RX` to `RX`|`HHLL`. | `Z``N`
+71 YX 00 00 | OR RX, RY | Set `RX` to `RX`|`RY`. | `Z``N`
+72 YX 0Z 00 | ORI RX, RY, RZ | Set `RZ` to `RX`|`RY`. | `Z``N`
