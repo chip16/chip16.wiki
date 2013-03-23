@@ -108,6 +108,6 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 ## Ax - Division
 Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | ---
-A0 0X LL HH | DIVI RX, HHLL | Set `RX` to `RX`\`HHLL` | `C``Z``N`
-A0 YX 00 00 | DIVI RX, RY | Set `RX` to `RX`\`RY` | `C``Z``N`
-A0 YX 0Z 00 | DIVI RX, RY, RZ | Set `RZ` to `RX`\`RY` | `C``Z``N`
+A0 0X LL HH | DIVI RX, HHLL | Set `RX` to `RX`\\`HHLL` | `C``Z``N`
+A0 YX 00 00 | DIVI RX, RY | Set `RX` to `RX`\\`RY` | `C``Z``N`
+A0 YX 0Z 00 | DIVI RX, RY, RZ | Set `RZ` to `RX`\\`RY` | `C``Z``N`
