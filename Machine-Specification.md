@@ -35,6 +35,8 @@ All values in registers and memory are read and written in this representation.
 * 16x 16 bit general purpose registers (`R0`..`RF`)
 * 1x 8 bit flag register (`FLAGS`)
 
+The registers should be interpreted as signed ([two's complements representation](http://en.wikipedia.org/wiki/Two%27s_complement), unless otherwise stated).
+
 <a name="instructions"></a>
 ###Instructions
 Chip16 operates at a frequency of 1 Mhz (1,000,000 cycles/second).
@@ -48,6 +50,8 @@ The complete list of instructions is detailed [here](https://github.com/tykel/ch
 <a name="memory"></a>
 ###Memory
 Chip16 has 64 KB (65,536 B) of memory.
+
+When reading word values from memory, they should be interpreted as signed, like registers, unless otherwise stated.
 
 There is no distinction between ROM and RAM; the contents of ROM are simply mapped into RAM, and may be overwritten.
 
