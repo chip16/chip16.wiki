@@ -9,6 +9,9 @@ Contents:
   * [Display format](#display-format)
   * [Sprites](#sprites)
   * [Palette](#palette)
+* [Sound](#sound)
+  * [Wave types](#wave-types)
+  * [Constants](#constants)
 * [Input](#input)
   * [Controller layout](#controller-layout)
 
@@ -95,6 +98,54 @@ The palette can be changed at runtime with the `PAL` instruction.
 Note that a palette change affects _all_ drawing operations for the current frame, including those _before_ the palette load.
 
 Color index 0 is always transparent in `FG`, though.
+
+---
+
+<a name="sound"></a>
+## Sound
+Two options are available:
+* Playing one of 3 fixed tones (500 Hz, 1000 Hz, 1500 Hz) for a given number of milliseconds
+* Using sound generation options (`SNG` instruction), play a tone from memory for a given number of milliseconds.
+
+When using the second option, the following applies for timing:
+
+`Total time = Attack + Decay + (Duration - Attack - Decay) + Release`
+
+<a name="wave-types"></a>
+### Wave types
+Sounds may be of 4 types, which affects the sound's wave pattern:
+* **Triangle**: Slope up and down linearly between negative and positive amplitude at the given frequency.
+* **Sawtooth**: Slope up from negative to positive amplitude, then fall back to negative, at the given frequency.
+* **Pulse** (**Square**): Alternate between negative and positive amplitude in a binary fashion, at the given frequency.
+* **Noise**: A white noise channel, obtained by creating random samples at the given frequency.
+
+<a name="constants"></a>
+### Constants
+This is the mapping of the constants expected in the `SNG` instruction to their reference values.
+
+`Attack` is the duration it takes to go from intensity 0 to max intensity (volume).
+
+Index | 0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+**Duration (ms)** | 2|8|16|24|38|56|68|80|100|250|500|800|1000|3000|5000|8000
+
+`Decay` is the duration it takes to go from max intensity to sustain intensity.
+
+Index | 0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+**Duration (ms)** | 6|24|48|72|114|168|204|240|300|750|1500|2400|3000|9000|15000|24000
+
+`Release` is the duration it takes to go from sustain intensity to intensity 0.
+
+Index | 0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+**Duration (ms)** | 6|24|48|72|114|168|204|240|300|750|1500|2400|3000|9000|15000|24000
+
+`Volume` is the peak volume of the sound, where 0xF is the maximum, and 0x0 is the minimum.
+
+`Sustain` is the volume the sound will sustain after decay, until release, where 0xF is the max., and 0x0 is the min.
+
+---
 
 <a name="input"></a>
 ##Input
