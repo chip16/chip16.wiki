@@ -1,25 +1,37 @@
 Contents:
 * [CPU](#cpu)
+  * [Word size](#word-size)
+  * [Registers](#registers)
+  * [Instructions](#instructions)
+  * [Memory](#memory)
 * [Graphics](#graphics)
+  * [Screen details](#screen-details)
+  * [Display format](#display-format)
+  * [Sprites](#sprites)
+  * [Palette](#palette)
 * [Input](#input)
+  * [Controller layout](#controller-layout)
 
 ***
-#CPU
-## CPU
-### Word Size
+<a name="cpu"></a>
+##CPU
+<a name="word-size"></a>
+###Word Size
 Chip16 uses 16 bit words, as the name implies.
 Hence the registers are 16 bits wide, and memory is read 16 bits at a time.
 
 Chip16 is a _little-endian_ machine (LSB, Least Significant Byte first).
 All values in registers and memory are read and written in this representation.
 
-### Registers
+<a name="registers"></a>
+###Registers
 * 1x 16 bit program counter (`PC`)
 * 1x 16 bit stack pointer (`SP`)
 * 16x 16 bit general purpose registers (`R0`..`RF`)
 * 1x 8 bit flag register (`FLAGS`)
 
-### Instructions
+<a name="instructions"></a>
+###Instructions
 Chip16 operates at a frequency of 1 Mhz (1,000,000 cycles/second).
 
 _All_ instructions:
@@ -28,7 +40,8 @@ _All_ instructions:
 
 The complete list of instructions is detailed [here](https://github.com/tykel/chip16/wiki/Instructions).
 
-### Memory
+<a name="memory"></a>
+###Memory
 Chip16 has 64 KB (65,536 B) of memory.
 
 There is no distinction between ROM and RAM; the contents of ROM are simply mapped into RAM, and may be overwritten.
@@ -40,26 +53,30 @@ Special addresses:
 
 The I/O ports are controller inputs (more later).
 
-#Graphics
-## Graphics
-### Screen details
+<a name="graphics"></a>
+##Graphics
+<a name="screen-details"></a>
+###Screen details
 Chip16 uses a 320x240 screen resolution.
 The screen is updated at a frequency of 60 Hz.
 Every frame (~16.67ms), the internal `VBLANK` flag is raised, which can be waited on with the `VBLNK` instruction.
 
-### Display format
+<a name="display-format"></a>
+###Display format
 Colors are 4 bit indexed, mapped to the default palette initially.
 The screen is represented using a foreground layer `FG` and background layer `BG`.
 `BG` is simply a color index.
 
-### Sprites
+<a name="sprites"></a>
+###Sprites
 Sprites are byte coded color indexes, where 1 byte (8 bits) represents 2 neighboring pixels, left to right.
 
 The current sprite width and height can be set.
 The sprite width counts the number of bytes to read per row, and the sprite height how many rows the sprite has. 
 Effectively, the sprite width is half the width in pixels.
 
-### Palette
+<a name="palette"></a>
+###Palette
 The default palette used initially is the following:
 
 Index | Value | Color || Index | Value | Color
@@ -79,10 +96,11 @@ Note that a palette change affects _all_ drawing operations for the current fram
 
 Color index 0 is always transparent in `FG`, though.
 
-#Input
-## Input
+<a name="input"></a>
+##Input
 Chip16 uses up to 2 controllers as its input method.
-### Controller layout
+<a name="controller-layout"></a>
+###Controller layout
 The controllers are very similar in layout to that of the NES:
 
 ![Chip16 controller layout](http://i.imgur.com/ExCAKZo.png)
