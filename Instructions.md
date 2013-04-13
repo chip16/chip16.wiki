@@ -111,3 +111,15 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 A0 0X LL HH | DIVI RX, HHLL | Set `RX` to `RX`\\`HHLL` | `C``Z``N`
 A0 YX 00 00 | DIVI RX, RY | Set `RX` to `RX`\\`RY` | `C``Z``N`
 A0 YX 0Z 00 | DIVI RX, RY, RZ | Set `RZ` to `RX`\\`RY` | `C``Z``N`
+
+## Bx - Logical/Arithmetic Shifts
+Opcode (Hex) | Mnemonic | Usage | Flags affected
+--- | --- | --- | ---
+B0 0X 0N 00 | SHL RX, N | Set `RX` to `RX` << `N` | `Z``N`
+B1 0X 0N 00 | SHR RX, N | Set `RX` to `RX` >> `N` | `Z``N`
+B0 0X 0N 00 | SAL RX, N | Set `RX` to `RX` << `N` | `Z``N`
+B2 0X 0N 00 | SAR RX, N | Set `RX` to `RX` >> `N`, copying leading bit | `Z``N`
+B3 YX 00 00 | SHL RX, RY | Set `RX` to `RX` << `RY` | `Z``N`
+B4 YX 00 00 | SHR RX, RY | Set `RX` to `RX` >> `RY` | `Z``N`
+B3 YX 00 00 | SAL RX, RY | Set `RX` to `RX` << `RY` | `Z``N`
+B5 YX 00 00 | SAR RX, RY | Set `RX` to `RX` >> `RY`, copying leading bit | `Z``N`
