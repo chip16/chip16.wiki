@@ -6,6 +6,7 @@ Contents:
   * [Memory](#memory)
   * [Flags](#flags)
 * [Graphics](#graphics)
+  * [State registers](#state-registers)
   * [Screen details](#screen-details)
   * [Display format](#display-format)
   * [Sprites](#sprites)
@@ -69,6 +70,19 @@ For an explanation of how they are set or affect conditional jumps, refer to the
 
 <a name="graphics"></a>
 ##Graphics
+<a name="state-registers"></a>
+###State registers
+Chip16 keeps its graphics state with a number of hidden registers, which are accessed via special instructions.
+They are not directly modifiable, so there is scope for flexibility in the implementation of the state; the following names are for reference only.
+
+Register | Type | Function
+---|---|---
+`bg` | Nibble | Color index of background layer
+`spritew` | Unsigned byte | Width of sprite(s) to draw
+`spriteh` | Unsigned byte | Height of sprite(s) to draw
+`hflip` | Boolean | Flip sprite(s) to draw, horizontally
+`vflip` | Boolean | Flip sprite(s) to draw, vertically
+
 <a name="screen-details"></a>
 ###Screen details
 Chip16 uses a 320x240 screen resolution.
@@ -88,6 +102,12 @@ Sprites are byte coded color indexes, where 1 byte (8 bits) represents 2 neighbo
 The current sprite width and height can be set.
 The sprite width counts the number of bytes to read per row, and the sprite height how many rows the sprite has. 
 Effectively, the sprite width is half the width in pixels.
+
+Sprites are drawn with the `DRW` command, which accepts two words for coordinates. These should remain signed, as sprites can be drawn offscreen, or partly onscreen.
+
+There is no wrapping; what is drawn offscreen stays offscreen, and is thrown away.
+
+If a non-transparent part of the sprite overlaps a non-zero element of the screen (not the background, then), the `C` flag is raised (See [Instructions wiki](https://github.com/tykel/chip16/wiki/Instructions)).
 
 <a name="palette"></a>
 ###Palette
