@@ -17,6 +17,9 @@ Contents:
 * [Input](#input)
   * [Controller layout](#controller-layout)
 
+Appendix:
+* [File format](#file-format)
+
 ***
 <a name="cpu"></a>
 ##CPU
@@ -205,3 +208,26 @@ The controllers are very similar in layout to that of the NES:
 The state of each controller (for each button, 1 = pressed, 0 = not pressed) is updated at every `VBLANK` event.
 
 Up to 2 controllers are supported for now; controller 1 updates addresses 0xFFF0-0xFFF1, controller 2 updates 0xFFF2-0xFFF3.
+
+---
+
+<a name="file-format"></a>
+##File format
+ROMs can be stored either in raw binary format, or in a Chip16 ROM file.
+###Raw format (.bin, .c16)
+Only the ROM is stored, with no metadata.
+
+Start address is set to 0x0000.
+###Chip16 format (.c16)
+Here a 16 byte header is present, followed by the raw ROM.
+
+The header is as follows:
+
+Offset | Size | Value | Meaning
+---|---|---|---
+0x00 | 4 | `'CH16'` | Magic number
+0x04 | 1 | `0x00` | _Reserved_
+0x05 | 1 | `0xHL` | Specifcation version H.L
+0x06 | 4 | `0xHHLL` | ROM size is 0xHHLL bytes (excluding header)
+0x0A | 2 | `0xHHLL` | Start address (initial value of `PC` register)
+0x0C | 2 | `0xHL` | CRC32 of ROM (excluding header) (polynomial: **0x04C11DB7**)
