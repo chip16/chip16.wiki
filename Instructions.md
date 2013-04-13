@@ -123,3 +123,13 @@ B3 YX 00 00 | SHL RX, RY | Set `RX` to `RX` << `RY` | `Z``N`
 B4 YX 00 00 | SHR RX, RY | Set `RX` to `RX` >> `RY` | `Z``N`
 B3 YX 00 00 | SAL RX, RY | Set `RX` to `RX` << `RY` | `Z``N`
 B5 YX 00 00 | SAR RX, RY | Set `RX` to `RX` >> `RY`, copying leading bit | `Z``N`
+
+## Cx - Push/Pop
+Opcode (Hex) | Mnemonic | Usage | Flags affected
+--- | --- | --- | ---
+C0 0X 00 00 | PUSH RX | `[SP]` = `RX`, increase `SP` by 2 |
+C1 0X 00 00 | POP  RX | Decrease `SP` by 2, `RX` = `[SP]` |
+C2 00 00 00 | PUSHALL | Store `R0`..`RF` at `[SP]`, increase SP by 32 |
+C3 00 00 00 | POPALL | Decrease `SP` by 32, load `R0`..`RF` from `[SP]` |
+C4 00 00 00 | PUSHF | `[SP]` = `FLAGS`, increase `SP` by 2 |
+C5 00 00 00 | POPF | Decrease `SP` by 2, `FLAGS` = `[SP]` |
