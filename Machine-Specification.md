@@ -1,10 +1,16 @@
-# Chip16 VM specification
+Contents:
+* [CPU](#cpu)
+* [Graphics](#graphics)
+* [Input](#input)
+
+***
+#CPU
 ## CPU
 ### Word Size
 Chip16 uses 16 bit words, as the name implies.
 Hence the registers are 16 bits wide, and memory is read 16 bits at a time.
 
-Chip16 is a _little-endian_ machine (_LSB_, Least Significant Byte first).
+Chip16 is a _little-endian_ machine (LSB, Least Significant Byte first).
 All values in registers and memory are read and written in this representation.
 
 ### Registers
@@ -34,6 +40,7 @@ Special addresses:
 
 The I/O ports are controller inputs (more later).
 
+#Graphics
 ## Graphics
 ### Screen details
 Chip16 uses a 320x240 screen resolution.
@@ -72,6 +79,7 @@ Note that a palette change affects _all_ drawing operations for the current fram
 
 Color index 0 is always transparent in `FG`, though.
 
+#Input
 ## Input
 Chip16 uses up to 2 controllers as its input method.
 ### Controller layout
