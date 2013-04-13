@@ -1,10 +1,64 @@
 # Chip16 Instructions
+## Abbrevations used
+
 Abbreviations | Meaning | | Abbreviations | Meaning | | Abbreviations | Meaning
 --- | --- | --- | --- | --- | --- | --- | ---
 `HH` | _high_ byte of a word  | | `FG` | screen foreground layer | | `[A]` | value in memory at address `A`
 `LL` | _low_ byte of a word  | | `BG` | background color index | | `x` | conditional code for jumps/calls
 `N` | _nibble_ (4-bit value)  | | `hflip` | horizontal sprite flip | | |
 `X, Y, Z` | 4-bit register identifiers | | `vflip` | vertical sprite flip | | |
+
+## Setting flags
+
+For the instructions marked as affecting flags:
+
+* `C` is set:
+   * for `ADD` - when the result would have imaginary bit[16] set; else it is cleared.
+   * for `SUB` - when the operation needed to borrow from bit[16]; else it is cleared.
+   * for `MUL` - when the result is too big to fit into 16 bits; else it is cleared.
+   * for `DIV` - when the remainder of the division is non-zero; else it is cleared.
+
+* `Z` is set:
+   * when the result is 0, else its cleared.
+
+* `O` is set:
+   * in general, when the sign of the result differs from what would be expected.
+   * for `ADD`: when the result is positive and both operands were negative,
+or if the result is negative and both operands were positive; else it is cleared.
+   * for `SUB` (X-Y=Z): when Z is positive and X is negative and Y is positive,
+or if Z is negative and X is positive and Y is negative; else it is cleared.
+
+* `N` is set:
+   * when the result is less than 0 (bit[15] == 1); else it is cleared.
+
+## Conditional branch types
+Branch when the flags requirements are met.
+
+Type | Index | Flags requirements | Mnemonic
+---|---|---|---
+Z | 0x0 | `Z == 1` | Equal (Zero)
+NZ | 0x1 | `Z == 0` | Not Equal (Non-Zero)
+N | 0x2 | `N == 1` | Negative
+NN | 0x3 | `N == 0` | Not-Negative (Positive or Zero)
+P | 0x4 | `N == 0` `z==0` | Positive
+O | 0x5 | `O == 1` | Overflow
+NO | 0x6 | `O == 0` | No Overflow
+A | 0x7 | `C == 0``Z == 0` | Above (Unsigned Greater Than)
+AE | 0x8 | `C == 0` | Above Equal (Unsigned Greater Than or Equal)
+B | 0x9 | `C == 1` | Below       (Unsigned Less Than)
+BE | 0xA | `C == 1``Z == 1` | Below Equal (Unsigned Less Than or Equal)
+G | 0xB | `O == N``Z == 0` | Signed Greater Than
+GE | 0xC | `O == N` | Signed Greater Than or Equal
+L | 0xD | `O != N` | Signed Less Than
+LE | 0xE | `O != N``Z == 1` | Signed Less Than or Equal
+RES | 0xF |  | Reserved for future use
+
+Alternative valid mnemonics:
+
+Type | Index | Flags requirements | Mnemonic
+---|---|---|---
+C | 0x9 | `C == 1` | Carry (Same as B)
+NC | 0x8 | `C == 0` | Not Carry (Same as GE)
 
 ***
 
