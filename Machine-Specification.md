@@ -4,6 +4,7 @@ Contents:
   * [Registers](#registers)
   * [Instructions](#instructions)
   * [Memory](#memory)
+  * [Flags](#flags)
 * [Graphics](#graphics)
   * [Screen details](#screen-details)
   * [Display format](#display-format)
