@@ -127,9 +127,15 @@ B5 YX 00 00 | SAR RX, RY | Set `RX` to `RX` >> `RY`, copying leading bit | `Z``N
 ## Cx - Push/Pop
 Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | ---
-C0 0X 00 00 | PUSH RX | `[SP]` = `RX`, increase `SP` by 2 |
-C1 0X 00 00 | POP  RX | Decrease `SP` by 2, `RX` = `[SP]` |
+C0 0X 00 00 | PUSH RX | Set `[SP]` to `RX`, increase `SP` by 2 |
+C1 0X 00 00 | POP  RX | Decrease `SP` by 2, set `RX` to `[SP]` |
 C2 00 00 00 | PUSHALL | Store `R0`..`RF` at `[SP]`, increase SP by 32 |
 C3 00 00 00 | POPALL | Decrease `SP` by 32, load `R0`..`RF` from `[SP]` |
-C4 00 00 00 | PUSHF | `[SP]` = `FLAGS`, increase `SP` by 2 |
-C5 00 00 00 | POPF | Decrease `SP` by 2, `FLAGS` = `[SP]` |
+C4 00 00 00 | PUSHF | Set `[SP]` to `FLAGS`, increase `SP` by 2 |
+C5 00 00 00 | POPF | Decrease `SP` by 2, set `FLAGS` to `[SP]` |
+
+## Dx - Palette
+Opcode (Hex) | Mnemonic | Usage | Flags affected
+--- | --- | --- | ---
+D0 00 LL HH | PAL HHLL | Load palette from `[HHLL]` | 
+D1 0X 00 00 | PAL RX | Load palette from `[RX]` | 
