@@ -1,0 +1,91 @@
+# Chip16 VM specification
+## CPU
+### Word Size
+Chip16 uses 16 bit words, as the name implies.
+Hence the registers are 16 bits wide, and memory is read 16 bits at a time.
+
+Chip16 is a _little-endian_ machine (_LSB_, Least Significant Byte first).
+All values in registers and memory are read and written in this representation.
+
+### Registers
+* 1x 16 bit program counter (`PC`)
+* 1x 16 bit stack pointer (`SP`)
+* 16x 16 bit general purpose registers (`R0`..`RF`)
+* 1x 8 bit flag register (`FLAGS`)
+
+### Instructions
+Chip16 operates at a frequency of 1 Mhz (1,000,000 cycles/second).
+
+_All_ instructions:
+* take 1 cycle to execute
+* are stored in 4 bytes
+
+The complete list of instructions is detailed [here](https://github.com/tykel/chip16/wiki/Instructions).
+
+### Memory
+Chip16 has 64 KB (65,536 B) of memory.
+
+There is no distinction between ROM and RAM; the contents of ROM are simply mapped into RAM, and may be overwritten.
+
+Special addresses:
+* `0x0000`: Start of the ROM/RAM
+* `0xFDF0`: Start of the stack (512 B)
+* `0xFFF0`: Start of I/O ports (4 B)
+
+The I/O ports are controller inputs (more later).
+
+## Graphics
+### Screen details
+Chip16 uses a 320x240 screen resolution.
+The screen is updated at a frequency of 60 Hz.
+Every frame (~16.67ms), the internal `VBLANK` flag is raised, which can be waited on with the `VBLNK` instruction.
+
+### Display format
+Colors are 4 bit indexed, mapped to the default palette initially.
+The screen is represented using a foreground layer `FG` and background layer `BG`.
+`BG` is simply a color index.
+
+### Sprites
+Sprites are byte coded color indexes, where 1 byte (8 bits) represents 2 neighboring pixels, left to right.
+
+The current sprite width and height can be set.
+The sprite width counts the number of bytes to read per row, and the sprite height how many rows the sprite has. 
+Effectively, the sprite width is half the width in pixels.
+
+### Palette
+The default palette used initially is the following:
+
+Index | Value | Color || Index | Value | Color
+--- | --- | --- | --- | --- | --- | ---
+0x0 | `#000000` | Black (transp. in `FG`) | | 0x8 | `#EAD979` | Yellow
+0x1 | `#000000` | Black | | 0x9 | `#537A3B` | Green
+0x2 | `#888888` | Gray | | 0xA | `#ABD54A` | Light green
+0x3 | `#BF3932` | Red | | 0xB | `#252E38` | Dark blue
+0x4 | `#DE7AAE` | Pink | |  0xC | `#00467F` | Blue
+0x5 | `#4C3D21` | Dark brown | | 0xD | `#68ABCC` | Light blue
+0x6 | `#905F25` | Brown | | 0xE | `#BCDEE4` | Sky blue
+0x7 | `#E49452` | Orange | | 0xF | `#FFFFFF` | White
+
+The palette can be changed at runtime with the `PAL` instruction.
+
+Note that a palette change affects _all_ drawing operations for the current frame, including those _before_ the palette load.
+
+Color index 0 is always transparent in `FG`, though.
+
+## Input
+Chip16 uses up to 2 controllers as its input method.
+### Controller layout
+The controllers are very similar in layout to that of the NES:
+
+![Chip16 controller layout](http://i.imgur.com/ExCAKZo.png)
+
+`Bit[0] = Up`
+`Bit[1] = Down`
+`Bit[2] = Left`
+`Bit[3] = Right`
+`Bit[4] = Select`
+
+`Bit[5] = Start`
+`Bit[6] = A`
+`Bit[7] = B`
+`Bit[8..15] = Unused (Always zero).`
