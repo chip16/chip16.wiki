@@ -56,6 +56,16 @@ Special addresses:
 
 The I/O ports are controller inputs (more later).
 
+<a name="flags"></a>
+### Flags
+The flags register maps its bits in the following way:
+
+Bit | 0|1|2|3|4|5|6|7
+---|---|---|---|---|---|---|---|---
+**Function** ||`C` (carry)|`Z` (zero)||||`O` (overflow)|`N` (negative)
+
+For an explanation of how they are set or affect conditional jumps, refer to the [Instructions wiki](Instructions). 
+
 <a name="graphics"></a>
 ##Graphics
 <a name="screen-details"></a>
@@ -166,3 +176,7 @@ The controllers are very similar in layout to that of the NES:
 `Bit[6] = A`
 `Bit[7] = B`
 `Bit[8..15] = Unused (Always zero).`
+
+The state of each controller (for each button, 1 = pressed, 0 = not pressed) is updated at every `VBLANK` event.
+
+Up to 2 controllers are supported for now; controller 1 updates addresses 0xFFF0-0xFFF1, controller 2 updates 0xFFF2-0xFFF3.
