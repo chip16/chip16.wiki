@@ -223,11 +223,11 @@ Here a 16 byte header is present, followed by the raw ROM.
 
 The header is as follows:
 
-Offset | Size | Value | Meaning
----|---|---|---
-0x00 | 4 | `'CH16'` | Magic number
-0x04 | 1 | `0x00` | _Reserved_
-0x05 | 1 | `0xHL` | Specifcation version H.L
-0x06 | 4 | `0xHHLL` | ROM size is 0xHHLL bytes (excluding header)
-0x0A | 2 | `0xHHLL` | Start address (initial value of `PC` register)
-0x0C | 2 | `0xHL` | CRC32 of ROM (excluding header) (polynomial: **0x04C11DB7**)
+Offset | Size | Meaning
+---|---|---
+0x00 | 4 | Magic number ('CH16')
+0x04 | 1 | _Reserved_ (0)
+0x05 | 1 | Specifcation version H.L (0xHL)
+0x06 | 4 | ROM size in bytes (excluding header)
+0x0A | 2 | Start address (initial value of `PC` register)
+0x0C | 2 | CRC32 checksum of ROM (excluding header) (polynomial: **0x04C11DB7**)
