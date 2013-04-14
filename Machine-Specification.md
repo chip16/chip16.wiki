@@ -21,7 +21,9 @@ Appendix:
 * [A. File format](#file-format)
   * [A.1. Raw format](#raw-format)
   * [A.2. Chip16 format](#chip16-format)
+
 ***
+
 <a name="cpu"></a>
 ##1. CPU
 <a name="word-size"></a>
