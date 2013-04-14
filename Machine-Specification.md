@@ -1,30 +1,31 @@
 Contents:
-* [CPU](#cpu)
-  * [Word size](#word-size)
-  * [Registers](#registers)
-  * [Instructions](#instructions)
-  * [Memory](#memory)
-  * [Flags](#flags)
-* [Graphics](#graphics)
-  * [State registers](#state-registers)
-  * [Screen details](#screen-details)
-  * [Display format](#display-format)
-  * [Sprites](#sprites)
-  * [Palette](#palette)
-* [Sound](#sound)
-  * [Wave types](#wave-types)
-  * [Constants](#constants)
-* [Input](#input)
-  * [Controller layout](#controller-layout)
+* [1. CPU](#cpu)
+  * [1.1. Word size](#word-size)
+  * [1.2. Registers](#registers)
+  * [1.3. Instructions](#instructions)
+  * [1.4. Memory](#memory)
+  * [1.5. Flags](#flags)
+* [2. Graphics](#graphics)
+  * [2.1. State registers](#state-registers)
+  * [2.2. Screen details](#screen-details)
+  * [2.3. Display format](#display-format)
+  * [2.4. Sprites](#sprites)
+  * [2.5. Palette](#palette)
+* [3. Sound](#sound)
+  * [3.1. Wave types](#wave-types)
+  * [3.2. Constants](#constants)
+* [4. Input](#input)
+  * [4.1. Controller layout](#controller-layout)
 
 Appendix:
-* [File format](#file-format)
-
+* [A. File format](#file-format)
+  * [A.1. Raw format](#raw-format)
+  * [A.2. Chip16 format](#chip16-format)
 ***
 <a name="cpu"></a>
-##CPU
+##1. CPU
 <a name="word-size"></a>
-###Word Size
+###1.1. Word Size
 Chip16 uses 16 bit words, as the name implies.
 Hence the registers are 16 bits wide, and memory is read 16 bits at a time.
 
@@ -32,7 +33,7 @@ Chip16 is a _little-endian_ machine (LSB, Least Significant Byte first).
 All values in registers and memory are read and written in this representation.
 
 <a name="registers"></a>
-###Registers
+###1.2. Registers
 * 1x 16 bit program counter (`PC`)
 * 1x 16 bit stack pointer (`SP`)
 * 16x 16 bit general purpose registers (`R0`..`RF`)
@@ -41,7 +42,7 @@ All values in registers and memory are read and written in this representation.
 The registers should be interpreted as signed ([two's complements representation](http://en.wikipedia.org/wiki/Two%27s_complement), unless otherwise stated).
 
 <a name="instructions"></a>
-###Instructions
+###1.3. Instructions
 Chip16 operates at a frequency of 1 Mhz (1,000,000 cycles/second).
 
 _All_ instructions:
@@ -51,7 +52,7 @@ _All_ instructions:
 The complete list of instructions is detailed [here](https://github.com/tykel/chip16/wiki/Instructions).
 
 <a name="memory"></a>
-###Memory
+###1.4. Memory
 Chip16 has 64 KB (65,536 B) of memory.
 
 When reading word values from memory, they should be interpreted as signed, like registers, unless otherwise stated.
@@ -66,7 +67,7 @@ Special addresses:
 The I/O ports are controller inputs (more later).
 
 <a name="flags"></a>
-### Flags
+###1.5. Flags
 The flags register maps its bits in the following way:
 
 Bit | 0|1|2|3|4|5|6|7
@@ -76,9 +77,9 @@ Bit | 0|1|2|3|4|5|6|7
 For an explanation of how they are set or affect conditional jumps, refer to the [Instructions wiki](Instructions). 
 
 <a name="graphics"></a>
-##Graphics
+##2. Graphics
 <a name="state-registers"></a>
-###State registers
+###2.1. State registers
 Chip16 keeps its graphics state with a number of hidden registers, which are accessed via special instructions.
 They are not directly modifiable, so there is scope for flexibility in the implementation of the state; the following names are for reference only.
 
@@ -91,19 +92,19 @@ Register | Type | Function
 `vflip` | Boolean | Flip sprite(s) to draw, vertically
 
 <a name="screen-details"></a>
-###Screen details
+###2.2. Screen details
 Chip16 uses a 320x240 screen resolution.
 The screen is updated at a frequency of 60 Hz.
 Every frame (~16.67ms), the internal `VBLANK` flag is raised, which can be waited on with the `VBLNK` instruction.
 
 <a name="display-format"></a>
-###Display format
+###2.3. Display format
 Colors are 4 bit indexed, mapped to the default palette initially.
 The screen is represented using a foreground layer `FG` and background layer `BG`.
 `BG` is simply a color index.
 
 <a name="sprites"></a>
-###Sprites
+###2.4. Sprites
 Sprites are byte coded color indexes, where 1 byte (8 bits) represents 2 neighboring pixels, left to right.
 
 The current sprite width and height can be set.
@@ -117,7 +118,7 @@ There is no wrapping; what is drawn offscreen stays offscreen, and is thrown awa
 If a non-transparent part of the sprite overlaps a non-zero element of the screen (not the background, then), the `C` flag is raised (See [Instructions wiki](https://github.com/tykel/chip16/wiki/Instructions)).
 
 <a name="palette"></a>
-###Palette
+###2.5. Palette
 The default palette used initially is the following:
 
 Index | Value | Color || Index | Value | Color
@@ -140,7 +141,7 @@ Color index 0 is always transparent in `FG`, though.
 ---
 
 <a name="sound"></a>
-## Sound
+##3.Sound
 Two options are available:
 * Playing one of 3 fixed tones (500 Hz, 1000 Hz, 1500 Hz) for a given number of milliseconds
 * Using sound generation options (`SNG` instruction), play a tone from memory for a given number of milliseconds.
@@ -150,7 +151,7 @@ When using the second option, the following applies for timing:
 `Total time = Attack + Decay + (Duration - Attack - Decay) + Release`
 
 <a name="wave-types"></a>
-### Wave types
+###3.1. Wave types
 Sounds may be of 4 types, which affects the sound's wave pattern:
 * **Triangle**: Slope up and down linearly between negative and positive amplitude at the given frequency.
 * **Sawtooth**: Slope up from negative to positive amplitude, then fall back to negative, at the given frequency.
@@ -158,7 +159,7 @@ Sounds may be of 4 types, which affects the sound's wave pattern:
 * **Noise**: A white noise channel, obtained by creating random samples at the given frequency.
 
 <a name="constants"></a>
-### Constants
+###3.2 Constants
 This is the mapping of the constants expected in the `SNG` instruction to their reference values.
 
 `Attack` is the duration it takes to go from intensity 0 to max intensity (volume).
@@ -186,10 +187,10 @@ Index | 0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15
 ---
 
 <a name="input"></a>
-##Input
+##4. Input
 Chip16 uses up to 2 controllers as its input method.
 <a name="controller-layout"></a>
-###Controller layout
+###4.1. Controller layout
 The controllers are very similar in layout to that of the NES:
 
 ![Chip16 controller layout](http://i.imgur.com/ExCAKZo.png)
@@ -212,13 +213,15 @@ Up to 2 controllers are supported for now; controller 1 updates addresses 0xFFF0
 ---
 
 <a name="file-format"></a>
-##File format
+##A. File format
 ROMs can be stored either in raw binary format, or in a Chip16 ROM file.
-###Raw format (.bin, .c16)
+<a name="raw-format"></a>
+###A.1. Raw format (.bin, .c16)
 Only the ROM is stored, with no metadata.
 
 Start address is set to 0x0000.
-###Chip16 format (.c16)
+<a name="chip16-format"></a>
+###A.2. Chip16 format (.c16)
 Here a 16 byte header is present, followed by the raw ROM.
 
 The header is as follows:
