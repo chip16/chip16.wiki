@@ -8,9 +8,11 @@ Chip8 is the best suited of the above for the task: it is simple, relatively wel
 ## How Chip16 solves these problems
 Thus, Chip16 was started as a community project, in order to provide a more modern, simple, consistent, yet capable system to emulate.
 
-For full specifications, refer to the [Machine Specification](https://github.com/tykel/chip16/wiki/Machine-Specification) wiki. In short, it is a 1 Mhz RISC-like processor, with 64 KB of RAM, sprite-based color graphics, and ADSR waveform capabilities for audio. This allows for more rewarding programs to be developed and emulated.
+For full specifications, refer to the [Machine Specification](https://github.com/tykel/chip16/wiki/Machine-Specification) wiki. In short, it is a 1 Mhz RISC-like processor, with 64 KB of RAM, sprite-based color graphics, 8-button controller input, and ADSR waveform capabilities for audio. This allows for more rewarding programs to be developed and emulated.
 
 Unlike Chip8, there is one official specification covering Chip16 -- no extensions or unknown opcodes. An emulator targeting a version of the specification will automatically be compatible with all programs using that version of the specification.
+
+The graphics and input allow Chip16 to more closely resemble video game consoles, which arguably is more fun than a monochrome desktop computer!
 
 ## Brief history
 In late 2011,  the initial specification versions were finalized, and the first emulators were released targeting them. Over the next year and a half, it has continued to expand with emulators, programs, and interest steadily increasing over time.
