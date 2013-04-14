@@ -1,4 +1,4 @@
-# Chip16 wiki
+# Home
 All system information is available here.
 
 ## [Machine Specification](https://github.com/tykel/chip16/wiki/Machine-Specification)
