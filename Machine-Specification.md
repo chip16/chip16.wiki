@@ -45,7 +45,7 @@ The registers should be interpreted as signed ([two's complements representation
 
 <a name="instructions"></a>
 ###1.3. Instructions
-Chip16 operates at a frequency of 1 Mhz (1,000,000 cycles/second).
+Chip16 operates at a frequency of 1 MHz (1,000,000 cycles/second).
 
 _All_ instructions:
 * take 1 cycle to execute
