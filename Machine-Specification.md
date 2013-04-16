@@ -235,4 +235,4 @@ Offset | Size | Meaning
 0x05 | 1 | Specifcation version H.L (0xHL)
 0x06 | 4 | ROM size in bytes (excluding header)
 0x0A | 2 | Start address (initial value of `PC` register)
-0x0C | 2 | CRC32 checksum of ROM (excluding header) (polynomial: **0x04C11DB7**)
+0x0C | 4 | CRC32 checksum of ROM (excluding header) (polynomial: **0x04C11DB7**)
