@@ -15,9 +15,9 @@ Unlike Chip8, there is one official specification covering Chip16 -- no extensio
 The graphics and input allow Chip16 to more closely resemble video game consoles, which arguably is more fun than a monochrome desktop computer!
 
 ## Brief history
-In late 2011,  the initial specification versions were finalized, and the first emulators were released targeting them. Over the next year and a half, it has continued to expand with emulators, programs, and interest steadily increasing over time.
+In late 2010,  the initial specification versions were finalized, and the first emulators were released targeting them. Over the next year and a half, it has continued to expand with emulators, programs, and interest steadily increasing over time.
 
-I took ownership of the project in 2012 from ShendoXT, a developer in the pSX emulator community, who started the project.
+I took ownership of the project in November 2011 from ShendoXT, a developer in the pSX emulator community, who started the project.
 
 ## Where is Chip16 heading?
 That is a good question.
