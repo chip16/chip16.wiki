@@ -178,6 +178,10 @@ B4 YX 00 00 | SHR RX, RY | Set `RX` to `RX` >> `RY` | `Z``N`
 B3 YX 00 00 | SAL RX, RY | Set `RX` to `RX` << `RY` | `Z``N`
 B5 YX 00 00 | SAR RX, RY | Set `RX` to `RX` >> `RY`, copying leading bit | `Z``N`
 
+Note that a left arithmetic shift is a left logical shift, since we are not expanding the leading bit. 
+
+Hence `SAL` is syntactic sugar, and maps to its corresponding `SHL` opcode.
+
 ## Cx - Push/Pop
 Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | ---
