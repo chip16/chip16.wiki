@@ -17,6 +17,7 @@ For the instructions marked as affecting flags:
    * for `SUB` - when the operation needed to borrow from bit[16]; else it is cleared.
    * for `MUL` - when the result is too big to fit into 16 bits; else it is cleared.
    * for `DIV` - when the remainder of the division is non-zero; else it is cleared.
+   * for `DRW` - when the new sprite overlaps any existing pixel (other than 0 - transparent); else it is cleared.
 
 * `Z` is set:
    * when the result is 0, else its cleared.
