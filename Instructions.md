@@ -144,28 +144,28 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | ---
 70 0X LL HH | ORI RX, HHLL | Set `RX` to `RX`&#124;`HHLL`. | `Z``N`
 71 YX 00 00 | OR RX, RY | Set `RX` to `RX`&#124;`RY`. | `Z``N`
-72 YX 0Z 00 | ORI RX, RY, RZ | Set `RZ` to `RX`&#124;`RY`. | `Z``N`
+72 YX 0Z 00 | OR RX, RY, RZ | Set `RZ` to `RX`&#124;`RY`. | `Z``N`
 
 ## 8x - Bitwise XOR (^)
 Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | ---
 80 0X LL HH | XORI RX, HHLL | Set `RX` to `RX`^`HHLL`. | `Z``N`
-81 YX 00 00 | XORI RX, RY | Set `RX` to `RX`^`RY`. | `Z``N`
-82 YX 0Z 00 | XORI RX, RY, RZ | Set `RZ` to `RX`^`RY`. | `Z``N`
+81 YX 00 00 | XOR RX, RY | Set `RX` to `RX`^`RY`. | `Z``N`
+82 YX 0Z 00 | XOR RX, RY, RZ | Set `RZ` to `RX`^`RY`. | `Z``N`
 
 ## 9x - Multiplication
 Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | ---
 90 0X LL HH | MULI RX, HHLL | Set `RX` to `RX`*`HHLL` | `C``Z``N`
-91 YX 00 00 | MULI RX, RY | Set `RX` to `RX`*`RY` | `C``Z``N`
-92 YX 0Z 00 | MULI RX, RY, RZ | Set `RZ` to `RX`*`RY` | `C``Z``N`
+91 YX 00 00 | MUL RX, RY | Set `RX` to `RX`*`RY` | `C``Z``N`
+92 YX 0Z 00 | MUL RX, RY, RZ | Set `RZ` to `RX`*`RY` | `C``Z``N`
 
 ## Ax - Division
 Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | ---
 A0 0X LL HH | DIVI RX, HHLL | Set `RX` to `RX`\\`HHLL` | `C``Z``N`
-A0 YX 00 00 | DIVI RX, RY | Set `RX` to `RX`\\`RY` | `C``Z``N`
-A0 YX 0Z 00 | DIVI RX, RY, RZ | Set `RZ` to `RX`\\`RY` | `C``Z``N`
+A0 YX 00 00 | DIV RX, RY | Set `RX` to `RX`\\`RY` | `C``Z``N`
+A0 YX 0Z 00 | DIV RX, RY, RZ | Set `RZ` to `RX`\\`RY` | `C``Z``N`
 
 ## Bx - Logical/Arithmetic Shifts
 Opcode (Hex) | Mnemonic | Usage | Flags affected
