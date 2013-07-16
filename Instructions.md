@@ -164,8 +164,8 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected
 Opcode (Hex) | Mnemonic | Usage | Flags affected
 --- | --- | --- | ---
 A0 0X LL HH | DIVI RX, HHLL | Set `RX` to `RX`\\`HHLL` | `C``Z``N`
-A0 YX 00 00 | DIV RX, RY | Set `RX` to `RX`\\`RY` | `C``Z``N`
-A0 YX 0Z 00 | DIV RX, RY, RZ | Set `RZ` to `RX`\\`RY` | `C``Z``N`
+A1 YX 00 00 | DIV RX, RY | Set `RX` to `RX`\\`RY` | `C``Z``N`
+A2 YX 0Z 00 | DIV RX, RY, RZ | Set `RZ` to `RX`\\`RY` | `C``Z``N`
 
 ## Bx - Logical/Arithmetic Shifts
 Opcode (Hex) | Mnemonic | Usage | Flags affected
