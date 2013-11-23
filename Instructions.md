@@ -66,53 +66,53 @@ NC | 0x8 | `C == 0` | Not Carry (Same as GE)
 ## 0x - Misc/Video/Audio
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---
-00 00 00 00 | NOP | No operation. | 0.8 |
-01 00 00 00 | CLS | Clear `FG`, `BG` = 0. | 0.8 |
-02 00 00 00 | VBLNK | Wait for VBlank. If (!vblank) `PC` -= 4; | 0.8 |
-03 00 0N 00 | BGC N | Set background color to index `N` (0 is black). | 0.8 |
-04 00 LL HH | SPR HHLL | Set sprite width (`LL`) and height (`HH`). | 0.8 |
+00 00 00 00 | NOP | No operation. | | 0.8 |
+01 00 00 00 | CLS | Clear `FG`, `BG` = 0. | |0.8 |
+02 00 00 00 | VBLNK | Wait for VBlank. If (!vblank) `PC` -= 4; | |0.8 |
+03 00 0N 00 | BGC N | Set background color to index `N` (0 is black). | |0.8 |
+04 00 LL HH | SPR HHLL | Set sprite width (`LL`) and height (`HH`). | |0.8 |
 05 YX LL HH | DRW RX, RY, HHLL | Draw sprite from address `HHLL` at (`RX`, `RY`). | `C` | 0.8 |
 06 YX 0Z 00 | DRW RX, RY, RZ | Draw sprite from `[RZ]` at (RX, RY). | `C` | 0.8 |
-07 0X LL HH | RND RX, HHLL | Store random number in `RX` (max. `HHLL`). | 0.8 |
-08 00 00 00 | FLIP 0, 0 | Set `hflip` = false, `vflip` = false | 0.8 |
-08 00 00 01 | FLIP 0, 1 | Set `hflip` = false, `vflip` = true | 0.8 |
-08 00 00 02 | FLIP 1, 0 | Set `hflip` = true,  `vflip` = false | 0.8 |
-08 00 00 03 | FLIP 1, 1 | Set `hflip` = true,  `vflip` = true | 0.8 |
-09 00 00 00 | SND0 | Stop playing sounds. | 0.8 |
-0A 00 LL HH | SND1 HHLL | Play 500Hz tone for `HHLL` ms. |0.8 |
-0B 00 LL HH | SND2 HHLL | Play 1000Hz tone for `HHLL` ms. |0.8 |
-0C 00 LL HH | SND3 HHLL | Play 1500Hz tone for `HHLL` ms. |0.8 |
-0D 0X LL HH | SNP RX, HHLL | Play tone from `[RX]` for `HHLL` ms. |1.1 |
-0E AD SR VT | SNG AD, VTSR | Set sound generation parameters. | 1.1 |
+07 0X LL HH | RND RX, HHLL | Store random number in `RX` (max. `HHLL`). || 0.8 |
+08 00 00 00 | FLIP 0, 0 | Set `hflip` = false, `vflip` = false | |0.8 |
+08 00 00 01 | FLIP 0, 1 | Set `hflip` = false, `vflip` = true | |0.8 |
+08 00 00 02 | FLIP 1, 0 | Set `hflip` = true,  `vflip` = false | |0.8 |
+08 00 00 03 | FLIP 1, 1 | Set `hflip` = true,  `vflip` = true | |0.8 |
+09 00 00 00 | SND0 | Stop playing sounds. | |0.8 |
+0A 00 LL HH | SND1 HHLL | Play 500Hz tone for `HHLL` ms. ||0.8 |
+0B 00 LL HH | SND2 HHLL | Play 1000Hz tone for `HHLL` ms. ||0.8 |
+0C 00 LL HH | SND3 HHLL | Play 1500Hz tone for `HHLL` ms. ||0.8 |
+0D 0X LL HH | SNP RX, HHLL | Play tone from `[RX]` for `HHLL` ms. ||1.1 |
+0E AD SR VT | SNG AD, VTSR | Set sound generation parameters. | |1.1 |
 
 ## 1x - Jumps (Branches)
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---  
-10 00 LL HH | JMP HHLL | Set `PC` to `HHLL`. |0.8 |
-12 0x LL HH | Jx  HHLL | If `x`, then perform a _JMP_. |0.9 |
-13 YX LL HH | JME RX, RY, HHLL | Set `PC` to `HHLL` if `RX == RY`. |0.8 |
-14 00 LL HH | CALL HHLL | Store `PC` to `[SP]`, increase `SP` by 2, set `PC` to `HHLL`. |0.8 |
-15 00 00 00 | RET | Decrease `SP` by 2, set `PC` to `[SP]`. |0.8 |
-16 0X 00 00 | JMP RX | Set `PC` to `RX`. |0.8 |
-17 0x LL HH | Cx HHLL | If `x`, then perform a _CALL_. |0.9 |
-18 0X 00 00 | CALL RX | Store `PC` to `[SP]`, increase `SP` by 2, set `PC` to `RX`. |0.8 |
+10 00 LL HH | JMP HHLL | Set `PC` to `HHLL`. ||0.8 |
+12 0x LL HH | Jx  HHLL | If `x`, then perform a _JMP_. ||0.9 |
+13 YX LL HH | JME RX, RY, HHLL | Set `PC` to `HHLL` if `RX == RY`. ||0.8 |
+14 00 LL HH | CALL HHLL | Store `PC` to `[SP]`, increase `SP` by 2, set `PC` to `HHLL`. ||0.8 |
+15 00 00 00 | RET | Decrease `SP` by 2, set `PC` to `[SP]`. ||0.8 |
+16 0X 00 00 | JMP RX | Set `PC` to `RX`. ||0.8 |
+17 0x LL HH | Cx HHLL | If `x`, then perform a _CALL_. ||0.9 |
+18 0X 00 00 | CALL RX | Store `PC` to `[SP]`, increase `SP` by 2, set `PC` to `RX`. ||0.8 |
 
 ## 2x - Loads
 Loads from memory are always 16-bit.
 
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---
-20 0X LL HH | LDI RX, HHLL | Set `RX` to `HHLL`. | 0.8 |
-21 00 LL HH | LDI SP, HHLL | Set `SP` to `HHLL`. |0.8 |
-22 0X LL HH | LDM RX, HHLL | Set `RX` to `[HHLL]`. |0.8 |
-23 YX 00 00 | LDM RX, RY | Set `RX` to `[RY]`. |0.8 |
-24 YX 00 00 | MOV RX, RY | Set `RX` to `RY`. |0.8 |
+20 0X LL HH | LDI RX, HHLL | Set `RX` to `HHLL`. | |0.8 |
+21 00 LL HH | LDI SP, HHLL | Set `SP` to `HHLL`. ||0.8 |
+22 0X LL HH | LDM RX, HHLL | Set `RX` to `[HHLL]`. ||0.8 |
+23 YX 00 00 | LDM RX, RY | Set `RX` to `[RY]`. ||0.8 |
+24 YX 00 00 | MOV RX, RY | Set `RX` to `RY`. ||0.8 |
 
 ## 3x - Stores
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---  
-30 0X LL HH | STM RX, HHLL | Set `[HHLL]` to `RX`. | 0.8 |
-31 YX 00 00 | STM RX, RY | Set `[RY]` to `RX`. | 0.8 |
+30 0X LL HH | STM RX, HHLL | Set `[HHLL]` to `RX`. | |0.8 |
+31 YX 00 00 | STM RX, RY | Set `[RY]` to `RX`. | |0.8 |
 
 ## 4x - Addition
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
@@ -146,9 +146,6 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 71 YX 00 00 | OR RX, RY | Set `RX` to `RX`&#124;`RY`. | `Z``N` | 0.8 |
 72 YX 0Z 00 | OR RX, RY, RZ | Set `RZ` to `RX`&#124;`RY`. | `Z``N` | 0.8 |
 
-T RX, HHLL | Set `RX` to NOT `HHLL` | `Z``N`
-E1 0X 00 00 | NOT RX | Set `RX` to NOT `RX` | `Z``N`
-E2 YX 00 00 | NOT RX, RY | Set `RX` to NOT `RY` | `Z``N`
 ## 8x - Bitwise XOR (^)
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---
