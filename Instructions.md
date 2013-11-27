@@ -166,10 +166,10 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 A0 0X LL HH | DIVI RX, HHLL | Set `RX` to `RX`\\`HHLL` | `C``Z``N` | 0.8 |
 A1 YX 00 00 | DIV RX, RY | Set `RX` to `RX`\\`RY` | `C``Z``N` | 0.8 |
 A2 YX 0Z 00 | DIV RX, RY, RZ | Set `RZ` to `RX`\\`RY` | `C``Z``N` | 0.8 |
-A3 0X LL HH | MOD RX, HHLL  | Set `RX` to `RX` MOD `HHLL` | `Z``N` | 1.3 |
+A3 0X LL HH | MODI RX, HHLL  | Set `RX` to `RX` MOD `HHLL` | `Z``N` | 1.3 |
 A4 YX 00 00 | MOD RX, RY    | Set `RX` to `RX` MOD `RY`   | `Z``N` | 1.3 |
 A5 YX 0Z 00 | MOD RX, RY, RZ | Set `RZ` to `RX` MOD `RY` | `Z``N` | 1.3 |
-A6 0X LL HH | REM RX, HHLL | Set `RX` to `RX` % `HHLL` | `Z``N` | 1.3 |
+A6 0X LL HH | REMI RX, HHLL | Set `RX` to `RX` % `HHLL` | `Z``N` | 1.3 |
 A7 YX 00 00 | REM RX, RY | Set `RX` to `RX` % `RY` | `Z``N` | 1.3 |
 A8 YX 0Z 00 | REM RX, RY, RZ | Set `RZ` to `RX` % `RY` | `Z``N` | 1.3 |
 
