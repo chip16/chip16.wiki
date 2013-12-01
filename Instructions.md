@@ -213,4 +213,4 @@ E1 0X 00 00 | NOT RX | Set `RX` to NOT `RX` | `Z``N` | 1.3 |
 E2 YX 00 00 | NOT RX, RY | Set `RX` to NOT `RY` | `Z``N` | 1.3 |
 E3 0X LL HH | NEGI RX, HHLL | Set `RX` to NEG `HHLL` | `Z``N` | 1.3 |
 E4 0X 00 00 | NEG RX | Set `RX` to NEG `RX` | `Z``N` | 1.3 |
-E5 YX 00 00 | NEG RX, RY | Set `RZ` to NEG `RY` | `Z``N` | 1.3 |
+E5 YX 00 00 | NEG RX, RY | Set `RX` to NEG `RY` | `Z``N` | 1.3 |
