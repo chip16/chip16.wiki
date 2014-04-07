@@ -41,17 +41,17 @@ Z | 0x0 | `Z == 1` | Equal (Zero)
 NZ | 0x1 | `Z == 0` | Not Equal (Non-Zero)
 N | 0x2 | `N == 1` | Negative
 NN | 0x3 | `N == 0` | Not-Negative (Positive or Zero)
-P | 0x4 | `N == 0` `z==0` | Positive
+P | 0x4 | `N == 0` and `Z==0` | Positive
 O | 0x5 | `O == 1` | Overflow
 NO | 0x6 | `O == 0` | No Overflow
-A | 0x7 | `C == 0``Z == 0` | Above (Unsigned Greater Than)
+A | 0x7 | `C == 0` and `Z == 0` | Above (Unsigned Greater Than)
 AE | 0x8 | `C == 0` | Above Equal (Unsigned Greater Than or Equal)
 B | 0x9 | `C == 1` | Below       (Unsigned Less Than)
-BE | 0xA | `C == 1``Z == 1` | Below Equal (Unsigned Less Than or Equal)
-G | 0xB | `O == N``Z == 0` | Signed Greater Than
+BE | 0xA | `C == 1` or `Z == 1` | Below Equal (Unsigned Less Than or Equal)
+G | 0xB | `O == N` and `Z == 0` | Signed Greater Than
 GE | 0xC | `O == N` | Signed Greater Than or Equal
 L | 0xD | `O != N` | Signed Less Than
-LE | 0xE | `O != N``Z == 1` | Signed Less Than or Equal
+LE | 0xE | `O != N` or `Z == 1` | Signed Less Than or Equal
 RES | 0xF |  | Reserved for future use
 
 Alternative valid mnemonics:
