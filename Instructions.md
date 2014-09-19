@@ -89,6 +89,7 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---  
 10 00 LL HH | JMP HHLL | Set `PC` to `HHLL`. ||0.8 |
+11 00 LL HH | JMC HHLL | Jump to the specified address if carry flag is raised. ||0.8 |
 12 0x LL HH | Jx  HHLL | If `x`, then perform a _JMP_. ||0.9 |
 13 YX LL HH | JME RX, RY, HHLL | Set `PC` to `HHLL` if `RX == RY`. ||0.8 |
 14 00 LL HH | CALL HHLL | Store `PC` to `[SP]`, increase `SP` by 2, set `PC` to `HHLL`. ||0.8 |
