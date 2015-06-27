@@ -82,7 +82,7 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 0A 00 LL HH | SND1 HHLL | Play 500Hz tone for `HHLL` ms. ||0.8 |
 0B 00 LL HH | SND2 HHLL | Play 1000Hz tone for `HHLL` ms. ||0.8 |
 0C 00 LL HH | SND3 HHLL | Play 1500Hz tone for `HHLL` ms. ||0.8 |
-0D 0X LL HH | SNP RX, HHLL | Play tone from `[RX]` for `HHLL` ms. ||1.1 |
+0D 0X LL HH | SNP RX, HHLL | Play tone from `RX` for `HHLL` ms. ||1.1 |
 0E AD SR VT | SNG AD, VTSR | Set sound generation parameters. | |1.1 |
 
 ## 1x - Jumps (Branches)
