@@ -41,7 +41,8 @@ All values in registers and memory are read and written in this representation.
 * 16x 16 bit general purpose registers (`R0`..`RF`)
 * 1x 8 bit flag register (`FLAGS`)
 
-The registers should be interpreted as signed ([two's complements representation](http://en.wikipedia.org/wiki/Two%27s_complement), unless otherwise stated).
+The general purpose registers should be interpreted as signed ([two's complements representation](http://en.wikipedia.org/wiki/Two%27s_complement), unless otherwise stated).
+PC, SP, and FLAGS are unsigned.
 
 <a name="instructions"></a>
 ### 1.3. Instructions
