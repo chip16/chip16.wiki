@@ -63,6 +63,8 @@ NC | 0x8 | `C == 0` | Not Carry (Same as GE)
 
 ***
 
+Note: `PC` is incremented by 4 after the instruction is read, and before it is executed.
+
 ## 0x - Misc/Video/Audio
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---
