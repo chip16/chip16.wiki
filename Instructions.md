@@ -120,73 +120,73 @@ Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 ## 4x - Addition
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---
-40 0X LL HH | ADDI RX, HHLL | Set `RX` to `RX`+`HHLL`. | `C``Z``O``N` | 0.8 |
-41 YX 00 00 | ADD RX, RY | Set `RX` to `RX`+`RY`. | `C``Z``O``N` | 0.8 |
-42 YX 0Z 00 | ADD RX, RY, RZ | Set `RZ` to `RX`+`RY`. | `C``Z``O``N` | 0.8 |
+40 0X LL HH | ADDI RX, HHLL | Set `RX` to `RX`+`HHLL`. | `C` `Z` `O` `N` | 0.8 |
+41 YX 00 00 | ADD RX, RY | Set `RX` to `RX`+`RY`. | `C` `Z` `O` `N` | 0.8 |
+42 YX 0Z 00 | ADD RX, RY, RZ | Set `RZ` to `RX`+`RY`. | `C` `Z` `O` `N` | 0.8 |
 
 ## 5x - Subtraction
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | --- 
-50 0X LL HH | SUBI RX, HHLL | Set `RX` to `RX`-`HHLL`. | `C``Z``O``N` | 0.8 |
-51 YX 00 00 | SUB RX, RY | Set `RX` to `RX`-`RY`. | `C``Z``O``N` | 0.8 |
-52 YX 0Z 00 | SUB RX, RY, RZ | Set `RZ` to `RX`-`RY`. | `C``Z``O``N` | 0.8 |
-53 0X LL HH | CMPI RX, HHLL | Compute `RX`-`HHLL`, discard result. | `C``Z``O``N` | 0.8 |
-54 YX 00 00 | CMP RX, RY | Compute `RX`-`RY`, discard result. | `C``Z``O``N` | 0.8 |
+50 0X LL HH | SUBI RX, HHLL | Set `RX` to `RX`-`HHLL`. | `C` `Z` `O` `N` | 0.8 |
+51 YX 00 00 | SUB RX, RY | Set `RX` to `RX`-`RY`. | `C` `Z` `O` `N` | 0.8 |
+52 YX 0Z 00 | SUB RX, RY, RZ | Set `RZ` to `RX`-`RY`. | `C` `Z` `O` `N` | 0.8 |
+53 0X LL HH | CMPI RX, HHLL | Compute `RX`-`HHLL`, discard result. | `C` `Z` `O` `N` | 0.8 |
+54 YX 00 00 | CMP RX, RY | Compute `RX`-`RY`, discard result. | `C` `Z` `O` `N` | 0.8 |
 
 ## 6x - Bitwise AND (&)
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---
-60 0X LL HH | ANDI RX, HHLL | Set `RX` to `RX`&`HHLL`. | `Z``N` | 0.8 |
-61 YX 00 00 | AND RX, RY | Set `RX` to `RX`&`RY`. | `Z``N` | 0.8 |
-62 YX 0Z 00 | AND RX, RY, RZ | Set `RZ` to `RX`&`RY`. | `Z``N` | 0.8 |
-63 0X LL HH | TSTI RX, HHLL | Compute `RX`&`HHLL`, discard result. | `Z``N` | 0.8 |
-64 YX 00 00 | TST RX, RY | Compute `RX`&`RY`, discard result. | `Z``N` | 0.8 |
+60 0X LL HH | ANDI RX, HHLL | Set `RX` to `RX`&`HHLL`. | `Z` `N` | 0.8 |
+61 YX 00 00 | AND RX, RY | Set `RX` to `RX`&`RY`. | `Z` `N` | 0.8 |
+62 YX 0Z 00 | AND RX, RY, RZ | Set `RZ` to `RX`&`RY`. | `Z` `N` | 0.8 |
+63 0X LL HH | TSTI RX, HHLL | Compute `RX`&`HHLL`, discard result. | `Z` `N` | 0.8 |
+64 YX 00 00 | TST RX, RY | Compute `RX`&`RY`, discard result. | `Z` `N` | 0.8 |
 
 ## 7x - Bitwise OR (|)
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---
-70 0X LL HH | ORI RX, HHLL | Set `RX` to `RX`&#124;`HHLL`. | `Z``N` | 0.8 |
-71 YX 00 00 | OR RX, RY | Set `RX` to `RX`&#124;`RY`. | `Z``N` | 0.8 |
-72 YX 0Z 00 | OR RX, RY, RZ | Set `RZ` to `RX`&#124;`RY`. | `Z``N` | 0.8 |
+70 0X LL HH | ORI RX, HHLL | Set `RX` to `RX`&#124;`HHLL`. | `Z` `N` | 0.8 |
+71 YX 00 00 | OR RX, RY | Set `RX` to `RX`&#124;`RY`. | `Z` `N` | 0.8 |
+72 YX 0Z 00 | OR RX, RY, RZ | Set `RZ` to `RX`&#124;`RY`. | `Z` `N` | 0.8 |
 
 ## 8x - Bitwise XOR (^)
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---
-80 0X LL HH | XORI RX, HHLL | Set `RX` to `RX`^`HHLL`. | `Z``N` | 0.8 |
-81 YX 00 00 | XOR RX, RY | Set `RX` to `RX`^`RY`. | `Z``N` | 0.8 |
-82 YX 0Z 00 | XOR RX, RY, RZ | Set `RZ` to `RX`^`RY`. | `Z``N` | 0.8 |
+80 0X LL HH | XORI RX, HHLL | Set `RX` to `RX`^`HHLL`. | `Z` `N` | 0.8 |
+81 YX 00 00 | XOR RX, RY | Set `RX` to `RX`^`RY`. | `Z` `N` | 0.8 |
+82 YX 0Z 00 | XOR RX, RY, RZ | Set `RZ` to `RX`^`RY`. | `Z` `N` | 0.8 |
 
 ## 9x - Multiplication
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---
-90 0X LL HH | MULI RX, HHLL | Set `RX` to `RX`*`HHLL` | `C``Z``N` | 1.1 |
-91 YX 00 00 | MUL RX, RY | Set `RX` to `RX`*`RY` | `C``Z``N` | 0.8 |
-92 YX 0Z 00 | MUL RX, RY, RZ | Set `RZ` to `RX`*`RY` | `C``Z``N` | 0.8 |
+90 0X LL HH | MULI RX, HHLL | Set `RX` to `RX`*`HHLL` | `C` `Z` `N` | 1.1 |
+91 YX 00 00 | MUL RX, RY | Set `RX` to `RX`*`RY` | `C` `Z` `N` | 0.8 |
+92 YX 0Z 00 | MUL RX, RY, RZ | Set `RZ` to `RX`*`RY` | `C` `Z` `N` | 0.8 |
 
 ## Ax - Division
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---
-A0 0X LL HH | DIVI RX, HHLL | Set `RX` to `RX`\\`HHLL` | `C``Z``N` | 0.8 |
-A1 YX 00 00 | DIV RX, RY | Set `RX` to `RX`\\`RY` | `C``Z``N` | 0.8 |
-A2 YX 0Z 00 | DIV RX, RY, RZ | Set `RZ` to `RX`\\`RY` | `C``Z``N` | 0.8 |
-A3 0X LL HH | MODI RX, HHLL  | Set `RX` to `RX` MOD `HHLL` | `Z``N` | 1.3 |
-A4 YX 00 00 | MOD RX, RY    | Set `RX` to `RX` MOD `RY`   | `Z``N` | 1.3 |
-A5 YX 0Z 00 | MOD RX, RY, RZ | Set `RZ` to `RX` MOD `RY` | `Z``N` | 1.3 |
-A6 0X LL HH | REMI RX, HHLL | Set `RX` to `RX` % `HHLL` | `Z``N` | 1.3 |
-A7 YX 00 00 | REM RX, RY | Set `RX` to `RX` % `RY` | `Z``N` | 1.3 |
-A8 YX 0Z 00 | REM RX, RY, RZ | Set `RZ` to `RX` % `RY` | `Z``N` | 1.3 |
+A0 0X LL HH | DIVI RX, HHLL | Set `RX` to `RX`\\`HHLL` | `C` `Z` `N` | 0.8 |
+A1 YX 00 00 | DIV RX, RY | Set `RX` to `RX`\\`RY` | `C` `Z` `N` | 0.8 |
+A2 YX 0Z 00 | DIV RX, RY, RZ | Set `RZ` to `RX`\\`RY` | `C` `Z` `N` | 0.8 |
+A3 0X LL HH | MODI RX, HHLL  | Set `RX` to `RX` MOD `HHLL` | `Z` `N` | 1.3 |
+A4 YX 00 00 | MOD RX, RY    | Set `RX` to `RX` MOD `RY`   | `Z` `N` | 1.3 |
+A5 YX 0Z 00 | MOD RX, RY, RZ | Set `RZ` to `RX` MOD `RY` | `Z` `N` | 1.3 |
+A6 0X LL HH | REMI RX, HHLL | Set `RX` to `RX` % `HHLL` | `Z` `N` | 1.3 |
+A7 YX 00 00 | REM RX, RY | Set `RX` to `RX` % `RY` | `Z` `N` | 1.3 |
+A8 YX 0Z 00 | REM RX, RY, RZ | Set `RZ` to `RX` % `RY` | `Z` `N` | 1.3 |
 
 ## Bx - Logical/Arithmetic Shifts
 Opcode (Hex) | Mnemonic | Usage | Flags affected | Introduced
 --- | --- | --- | --- | ---
-B0 0X 0N 00 | SHL RX, N | Set `RX` to `RX` << `N` | `Z``N` | 0.8 |
-B1 0X 0N 00 | SHR RX, N | Set `RX` to `RX` >> `N` | `Z``N` | 0.8 |
-B0 0X 0N 00 | SAL RX, N | Set `RX` to `RX` << `N` | `Z``N` | 0.8 |
-B2 0X 0N 00 | SAR RX, N | Set `RX` to `RX` >> `N`, copying leading bit | `Z``N` | 0.8 |
-B3 YX 00 00 | SHL RX, RY | Set `RX` to `RX` << `RY` | `Z``N` | 0.8 |
-B4 YX 00 00 | SHR RX, RY | Set `RX` to `RX` >> `RY` | `Z``N` | 0.8 |
-B3 YX 00 00 | SAL RX, RY | Set `RX` to `RX` << `RY` | `Z``N` | 0.8 |
-B5 YX 00 00 | SAR RX, RY | Set `RX` to `RX` >> `RY`, copying leading bit | `Z``N` | 0.8 |
+B0 0X 0N 00 | SHL RX, N | Set `RX` to `RX` << `N` | `Z` `N` | 0.8 |
+B1 0X 0N 00 | SHR RX, N | Set `RX` to `RX` >> `N` | `Z` `N` | 0.8 |
+B0 0X 0N 00 | SAL RX, N | Set `RX` to `RX` << `N` | `Z` `N` | 0.8 |
+B2 0X 0N 00 | SAR RX, N | Set `RX` to `RX` >> `N`, copying leading bit | `Z` `N` | 0.8 |
+B3 YX 00 00 | SHL RX, RY | Set `RX` to `RX` << `RY` | `Z` `N` | 0.8 |
+B4 YX 00 00 | SHR RX, RY | Set `RX` to `RX` >> `RY` | `Z` `N` | 0.8 |
+B3 YX 00 00 | SAL RX, RY | Set `RX` to `RX` << `RY` | `Z` `N` | 0.8 |
+B5 YX 00 00 | SAR RX, RY | Set `RX` to `RX` >> `RY`, copying leading bit | `Z` `N` | 0.8 |
 
 Note that a left arithmetic shift is a left logical shift, since we are not expanding the leading bit. 
 
@@ -211,9 +211,9 @@ D1 0X 00 00 | PAL RX | Load palette from `[RX]` |  | 1.1 |
 ## Ex - Not/Neg
 Opcode | Mnemonic | Meaning | Flags affected | Introduced
 ---|---|---|---|---
-E0 0X LL HH | NOTI RX, HHLL | Set `RX` to NOT `HHLL` | `Z``N` | 1.3 |
-E1 0X 00 00 | NOT RX | Set `RX` to NOT `RX` | `Z``N` | 1.3 |
-E2 YX 00 00 | NOT RX, RY | Set `RX` to NOT `RY` | `Z``N` | 1.3 |
-E3 0X LL HH | NEGI RX, HHLL | Set `RX` to NEG `HHLL` | `Z``N` | 1.3 |
-E4 0X 00 00 | NEG RX | Set `RX` to NEG `RX` | `Z``N` | 1.3 |
-E5 YX 00 00 | NEG RX, RY | Set `RX` to NEG `RY` | `Z``N` | 1.3 |
+E0 0X LL HH | NOTI RX, HHLL | Set `RX` to NOT `HHLL` | `Z` `N` | 1.3 |
+E1 0X 00 00 | NOT RX | Set `RX` to NOT `RX` | `Z` `N` | 1.3 |
+E2 YX 00 00 | NOT RX, RY | Set `RX` to NOT `RY` | `Z` `N` | 1.3 |
+E3 0X LL HH | NEGI RX, HHLL | Set `RX` to NEG `HHLL` | `Z` `N` | 1.3 |
+E4 0X 00 00 | NEG RX | Set `RX` to NEG `RX` | `Z` `N` | 1.3 |
+E5 YX 00 00 | NEG RX, RY | Set `RX` to NEG `RY` | `Z` `N` | 1.3 |
